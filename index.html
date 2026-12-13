@@ -17,6 +17,23 @@
         height: auto !important;
       }
 
+      /* ===== Completion-date column (right side of publications & projects) ===== */
+      .date-cell {
+        text-align: right;
+        white-space: nowrap;
+      }
+      .proj-date {
+        display: inline-block;
+        padding: 3px 8px;
+        border: 1px solid #30363d;
+        border-radius: 12px;
+        background-color: #0d1117;
+        color: #58a6ff;
+        font-size: 13px;
+        font-weight: bold;
+        line-height: 1.4;
+      }
+
       /* ===== Phones & small tablets only — PC layout is untouched ===== */
       @media (max-width: 768px) {
         html { -webkit-text-size-adjust: 100%; }
@@ -36,9 +53,12 @@
         td.bio-text { padding: 12px 16px !important; }
         .name { font-size: 30px !important; }
 
-        /* Thumbnail on top, full width, then the description */
-        td.thumb-cell { padding: 18px 16px 8px 16px !important; }
-        td.text-cell  { padding: 4px 16px 20px 16px !important; }
+        /* Projects & publication: image, then date, then description */
+        table.stack > tbody > tr.project-row,
+        table.stack > tbody > tr.pub-row { display: flex; flex-direction: column; }
+        td.thumb-cell { order: 1; padding: 18px 16px 8px 16px !important; }
+        td.date-cell  { order: 2; padding: 2px 16px 4px 16px !important; text-align: left; }
+        td.text-cell  { order: 3; padding: 4px 16px 20px 16px !important; }
         tr.project-row { border-bottom: 1px solid #30363d; }
 
         /* Dates go on their own line instead of floating right */
@@ -55,11 +75,25 @@
         .category-content-col ul { padding-left: 20px; }
 
         h2 { font-size: 22px; }
+
+        /* Larger, easier-to-read text on phones */
+        body, td, th, tr, p, li { font-size: 17px; line-height: 1.55; }
+        a, strong, em, b, code { font-size: inherit; }
+        .papertitle { font-size: 18.5px !important; line-height: 1.4; }
+        .tech-tag { font-size: 13.5px !important; }
+        .proj-date { font-size: 15px; padding: 4px 10px; }
+        .date { font-size: 16px; }
+        .filter-btn { font-size: 15px; padding: 10px 12px; }
+        .category-badge { font-size: 15px !important; }
+        h2 { font-size: 25px !important; }
+        .name { font-size: 34px !important; }
+        td.bio-text p[style*="font-size:13px"] { font-size: 15px !important; line-height: 1.8; }
+        p[style*="font-size:small"] { font-size: 14px !important; }
       }
 
       @media (max-width: 420px) {
-        .tech-tag { font-size: 11px; }
-        .filter-btn { font-size: 12px; }
+        .tech-tag { font-size: 13px !important; }
+        .filter-btn { font-size: 14px; }
       }
     </style>
     <script>
@@ -93,7 +127,7 @@
     <table style="width:100%;max-width:860px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
       <tr style="padding:0px">
         <td style="padding:0px">
-          
+
           <!-- ================= BIO & HEADER SECTION ================= -->
           <table class="stack" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr class="bio-row" style="padding:0px">
@@ -164,11 +198,11 @@
           </tbody></table>
 
           <table class="stack" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr style="background-color: #161b22; border: 1px solid #30363d;">
+            <tr class="pub-row" style="background-color: #161b22; border: 1px solid #30363d;">
               <td class="thumb-cell" style="padding:20px;width:35%;vertical-align:middle">
-                <img class="thumb-box" src="images/ral_infeasibility.png" alt="Kinematic Infeasibility Detection" onerror="setFallbackThumb(this, 'IEEE RA-L', 'Infeasibility Proofs')">
+                <img class="thumb-box" src="images/ral_infeasibility.jpeg" alt="Kinematic Infeasibility Detection" onerror="setFallbackThumb(this, 'IEEE RA-L', 'Infeasibility Proofs')">
               </td>
-              <td class="text-cell" style="padding:20px;width:65%;vertical-align:middle">
+              <td class="text-cell" style="padding:20px;width:48%;vertical-align:middle">
                 <span class="papertitle">Towards Kinematic Actionable Infeasibility Detection in Motion Planning</span>
                 <br>
                 Co-authored with researchers at the <strong>Robotics Research Centre, IIIT Hyderabad</strong>
@@ -177,10 +211,14 @@
                 <br>
                 <a href="https://arxiv.org/abs/2609.32806">arXiv</a> /
                 <a href="data/infeasibility2026.bib">bibtex</a>
+                <a href="https://ieeexplore.ieee.org/document/11743876">IEEE</a>
                 <p></p>
                 <p>
                   Introduced a formal geometry-driven verification and certification framework for proving path non-existence in high-DOF kinematic state spaces, leveraging parallel C++ and GPU-accelerated simplicial reconstruction.
                 </p>
+              </td>
+              <td class="date-cell" style="padding:20px 12px 20px 0;width:17%;vertical-align:middle">
+                <span class="proj-date">OCT 2026</span> <!-- EDIT DATE: Publication -->
               </td>
             </tr>
           </tbody></table>
@@ -209,9 +247,9 @@
             <!-- Project 1: Scaling Motion Planning Infeasibility Proofs -->
             <tr class="project-row" data-category="robotics">
               <td class="thumb-cell" style="padding:16px 20px;width:35%;vertical-align:middle">
-                <img class="thumb-box" src="images/infeasibility_planner.png" alt="Scaling Motion Planning Infeasibility Proofs" onerror="setFallbackThumb(this, 'OMPL + GUDHI', 'Manifold Tracing')">
+                <img class="thumb-box" src="images/infeasibility_planner.jpeg" alt="Scaling Motion Planning Infeasibility Proofs" onerror="setFallbackThumb(this, 'OMPL + GUDHI', 'Manifold Tracing')">
               </td>
-              <td class="text-cell" style="padding:16px 20px;width:65%;vertical-align:middle">
+              <td class="text-cell" style="padding:16px 20px;width:48%;vertical-align:middle">
                 <span class="papertitle">Scaling Motion Planning Infeasibility Proofs</span>
                 &nbsp;|&nbsp; <a href="https://github.com/lakshya0310/Li_Dantam_2023_Paper_implementation">GitHub</a>
                 <br>
@@ -220,14 +258,17 @@
                   Implemented the asymptotically complete motion planner from Li &amp; Dantam (IEEE RA-L 2023), running PRM, Sample-Driven Connectivity Learning (SDCL), and proof construction across concurrent threads. Engineered parallel codimension-one manifold tracing via Coxeter triangulation with concurrent hash tables, integrating local elastic vertex updates and recursive simplex bisection to certify C<sub>obs</sub> containment.
                 </p>
               </td>
+              <td class="date-cell" style="padding:16px 12px 16px 0;width:17%;vertical-align:middle">
+                <span class="proj-date">APR 2026</span> <!-- EDIT DATE: Project 1 -->
+              </td>
             </tr>
 
             <!-- Project 2: Multi-Modal Batch-MPC for Autonomous Driving -->
             <tr class="project-row" data-category="robotics">
               <td class="thumb-cell" style="padding:16px 20px;width:35%;vertical-align:middle">
-                <img class="thumb-box" src="images/batch_mpc.png" alt="Multi-Modal Batch-MPC" onerror="setFallbackThumb(this, 'Batch-MPC', 'Autonomous Driving')">
+                <img class="thumb-box" src="images/batch_mpc.jpeg" alt="Multi-Modal Batch-MPC" onerror="setFallbackThumb(this, 'Batch-MPC', 'Autonomous Driving')">
               </td>
-              <td class="text-cell" style="padding:16px 20px;width:65%;vertical-align:middle">
+              <td class="text-cell" style="padding:16px 20px;width:48%;vertical-align:middle">
                 <span class="papertitle">Multi-Modal Batch-MPC for Autonomous Driving</span>
                 &nbsp;|&nbsp; <a href="https://github.com/lakshya0310/Batch_MPC_Python">Github</a>
                 <br>
@@ -236,14 +277,17 @@
                   Implemented a real-time batch non-holonomic trajectory optimizer based on Adajania et al. (IEEE RA-L 2022) to generate parallel collision-free candidate trajectories for multi-modal highway driving maneuvers. Formulated a linearization-free multi-convex relaxation of kinematic, acceleration, and collision constraints solved via Alternating Minimization, reducing parallel iterations to fast vectorized matrix-vector products.
                 </p>
               </td>
+              <td class="date-cell" style="padding:16px 12px 16px 0;width:17%;vertical-align:middle">
+                <span class="proj-date">OCT 2025</span> <!-- EDIT DATE: Project 2 -->
+              </td>
             </tr>
 
             <!-- Project 3: Target-Less LiDAR-Camera Calibration (MDPCalib) -->
             <tr class="project-row" data-category="robotics">
               <td class="thumb-cell" style="padding:16px 20px;width:35%;vertical-align:middle">
-                <img class="thumb-box" src="images/mdpcalib.png" alt="Target-Less LiDAR-Camera Calibration" onerror="setFallbackThumb(this, 'MDPCalib', 'LiDAR-Cam Fusion')">
+                <img class="thumb-box" src="images/mdpcalib.jpeg" alt="Target-Less LiDAR-Camera Calibration" onerror="setFallbackThumb(this, 'MDPCalib', 'LiDAR-Cam Fusion')">
               </td>
-              <td class="text-cell" style="padding:16px 20px;width:65%;vertical-align:middle">
+              <td class="text-cell" style="padding:16px 20px;width:48%;vertical-align:middle">
                 <span class="papertitle">Target-Less LiDAR-Camera Calibration (MDPCalib)</span>
                 &nbsp;|&nbsp; <a href="https://github.com/lakshya0310/MDPCalib_MR_Project">GitHub</a>
                 <br>
@@ -252,14 +296,17 @@
                   Implemented target-less extrinsic sensor calibration from scratch based on the MDPCalib framework, aligning visual and LiDAR odometry trajectories for initialization-free coarse registration. Developed modular components for feature extraction, deep 2D-pixel-to-3D-point correspondence matching, and Cauchy-robustified nonlinear joint optimization.
                 </p>
               </td>
+              <td class="date-cell" style="padding:16px 12px 16px 0;width:17%;vertical-align:middle">
+                <span class="proj-date">APR 2026</span> <!-- EDIT DATE: Project 3 -->
+              </td>
             </tr>
 
             <!-- Project 4: NaviSight -->
             <tr class="project-row" data-category="robotics systems-ai">
               <td class="thumb-cell" style="padding:16px 20px;width:35%;vertical-align:middle">
-                <img class="thumb-box" src="images/navisight.png" alt="NaviSight Wearable Edge AI" onerror="setFallbackThumb(this, 'NaviSight', 'Edge AI Wearable')">
+                <img class="thumb-box" src="images/navisight.jpeg" alt="NaviSight Wearable Edge AI" onerror="setFallbackThumb(this, 'NaviSight', 'Edge AI Wearable')">
               </td>
-              <td class="text-cell" style="padding:16px 20px;width:65%;vertical-align:middle">
+              <td class="text-cell" style="padding:16px 20px;width:48%;vertical-align:middle">
                 <span class="papertitle">NaviSight — Low-Latency Edge AI Wearable for Assistive Navigation</span>
                 &nbsp;|&nbsp; <a href="https://navisight.in">Website / Code</a>
                 <br>
@@ -268,14 +315,17 @@
                   Fine-tuned a YOLOv11 model for real-world obstacle detection and constructed a low-latency offline inference pipeline in C++ and Python for resource-constrained embedded hardware. Engineered a spatial alignment system utilizing binaural audio feedback, applying pitch and frequency modulation to dynamically convey object distance, direction, and center-alignment.
                 </p>
               </td>
+              <td class="date-cell" style="padding:16px 12px 16px 0;width:17%;vertical-align:middle">
+                <span class="proj-date">JUNE 2026</span> <!-- EDIT DATE: Project 4 -->
+              </td>
             </tr>
 
             <!-- Project 5: Real-Time Object Detection in Gazebo -->
             <tr class="project-row" data-category="robotics">
               <td class="thumb-cell" style="padding:16px 20px;width:35%;vertical-align:middle">
-                <img class="thumb-box" src="images/ros_gazebo.png" alt="ROS Gazebo Perception" onerror="setFallbackThumb(this, 'ROS + Gazebo', 'YOLOv5 Perception')">
+                <img class="thumb-box" src="images/ros_gazebo.jpeg" alt="ROS Gazebo Perception" onerror="setFallbackThumb(this, 'ROS + Gazebo', 'YOLOv5 Perception')">
               </td>
-              <td class="text-cell" style="padding:16px 20px;width:65%;vertical-align:middle">
+              <td class="text-cell" style="padding:16px 20px;width:48%;vertical-align:middle">
                 <span class="papertitle">Real-Time Object Detection in Gazebo Simulation</span>
                 &nbsp;|&nbsp; <a href="https://github.com/lakshya0310/Object_Detection_Bot">GitHub</a>
                 <br>
@@ -284,6 +334,9 @@
                   Developed a modular ROS 1 perception package for real-time 2D object detection in Gazebo simulation, subscribing to simulated RGB camera streams via <code>cv_bridge</code> for low-latency frame processing and broadcasting bounding-box coordinates and class confidence telemetry for downstream autonomous navigation.
                 </p>
               </td>
+              <td class="date-cell" style="padding:16px 12px 16px 0;width:17%;vertical-align:middle">
+                <span class="proj-date">DEC 2024</span> <!-- EDIT DATE: Project 5 -->
+              </td>
             </tr>
 
             <!-- ================= CATEGORY 2: SYSTEMS, AI & QUANTUM ================= -->
@@ -291,9 +344,9 @@
             <!-- Project 6: Custom POSIX Unix Shell -->
             <tr class="project-row" data-category="systems-ai">
               <td class="thumb-cell" style="padding:16px 20px;width:35%;vertical-align:middle">
-                <img class="thumb-box" src="images/cshell.png" alt="Custom POSIX Unix Shell" onerror="setFallbackThumb(this, 'POSIX C-Shell', 'Systems Programming')">
+                <img class="thumb-box" src="images/cshell.jpeg" alt="Custom POSIX Unix Shell" onerror="setFallbackThumb(this, 'POSIX C-Shell', 'Systems Programming')">
               </td>
-              <td class="text-cell" style="padding:16px 20px;width:65%;vertical-align:middle">
+              <td class="text-cell" style="padding:16px 20px;width:48%;vertical-align:middle">
                 <span class="papertitle">Custom POSIX-Compliant Unix Shell in C</span>
                 &nbsp;|&nbsp; <a href="https://github.com/lakshya0310/C-Shell">GitHub</a>
                 <br>
@@ -302,14 +355,17 @@
                   Architected a modular Unix shell in C supporting process lifecycle management (<code>fork</code>, <code>execvp</code>), foreground/background job control, multi-stage piping, I/O redirection, networking utilities, and asynchronous signal handling. Enforced strict pointer lifecycle tracking and validated zero memory leaks using Valgrind.
                 </p>
               </td>
+              <td class="date-cell" style="padding:16px 12px 16px 0;width:17%;vertical-align:middle">
+                <span class="proj-date">JULY 2026</span> <!-- EDIT DATE: Project 6 -->
+              </td>
             </tr>
 
             <!-- Project 7: Crazy Taxi Multimodal AI Claims Assessment -->
             <tr class="project-row" data-category="systems-ai">
               <td class="thumb-cell" style="padding:16px 20px;width:35%;vertical-align:middle">
-                <img class="thumb-box" src="images/crazytaxi.png" alt="Crazy Taxi Multimodal Claims Engine" onerror="setFallbackThumb(this, 'Crazy Taxi AI', '3rd Place Megathon')">
+                <img class="thumb-box" src="images/crazytaxi.jpeg" alt="Crazy Taxi Multimodal Claims Engine" onerror="setFallbackThumb(this, 'Crazy Taxi AI', '3rd Place Megathon')">
               </td>
-              <td class="text-cell" style="padding:16px 20px;width:65%;vertical-align:middle">
+              <td class="text-cell" style="padding:16px 20px;width:48%;vertical-align:middle">
                 <span class="papertitle">Crazy Taxi — AI Multimodal Vehicle Damage Claims Assessment</span>
                 &nbsp;|&nbsp; <a href="https://github.com/PritK99/Crazy-Taxi">GitHub</a> &nbsp;<span class="highlight"><strong>(3rd Place, Megathon 2025)</strong></span>
                 <br>
@@ -318,14 +374,17 @@
                   Developed an end-to-end multimodal pipeline to evaluate automotive insurance claims by fusing unstructured text descriptions and vehicle images. Integrated YOLO object detection, Grad-CAM visual explainability, and TF-IDF semantic matching to verify cross-modal consistency, detect fraudulent images, and output automated damage severity and cost bands.
                 </p>
               </td>
+              <td class="date-cell" style="padding:16px 12px 16px 0;width:17%;vertical-align:middle">
+                <span class="proj-date">OCT 2025</span> <!-- EDIT DATE: Project 7 -->
+              </td>
             </tr>
 
             <!-- Project 8: Quantum Battleship -->
             <tr class="project-row" data-category="systems-ai">
               <td class="thumb-cell" style="padding:16px 20px;width:35%;vertical-align:middle">
-                <img class="thumb-box" src="images/quantum_battleship.png" alt="Quantum Battleship" onerror="setFallbackThumb(this, 'Quantum Circuit', 'Qiskit O(N) Solver')">
+                <img class="thumb-box" src="images/quantum_battleship.jpeg" alt="Quantum Battleship" onerror="setFallbackThumb(this, 'Quantum Circuit', 'Qiskit O(N) Solver')">
               </td>
-              <td class="text-cell" style="padding:16px 20px;width:65%;vertical-align:middle">
+              <td class="text-cell" style="padding:16px 20px;width:48%;vertical-align:middle">
                 <span class="papertitle">Quantum Battleship via Interaction-Free Measurement</span>
                 &nbsp;|&nbsp; <a href="https://github.com/lakshya0310/Quantum_BattleShip/">GitHub</a>
                 <br>
@@ -334,14 +393,17 @@
                   Developed a quantum algorithm applying Elitzur-Vaidman interaction-free measurement to solve a Battleship grid optimally. Built and simulated quantum circuits in Qiskit utilizing probe superposition and entanglement, reducing classical query complexity from O(N<sup>2</sup>) to O(N).
                 </p>
               </td>
+              <td class="date-cell" style="padding:16px 12px 16px 0;width:17%;vertical-align:middle">
+                <span class="proj-date">SEP 2025</span> <!-- EDIT DATE: Project 8 -->
+              </td>
             </tr>
 
             <!-- Project 9: Real-Time Chat Application -->
             <tr class="project-row" data-category="systems-ai">
               <td class="thumb-cell" style="padding:16px 20px;width:35%;vertical-align:middle">
-                <img class="thumb-box" src="images/realtime_chat.png" alt="Real-Time Distributed Chat" onerror="setFallbackThumb(this, 'Socket.IO Chat', 'Distributed Web App')">
+                <img class="thumb-box" src="images/realtime_chat.jpeg" alt="Real-Time Distributed Chat" onerror="setFallbackThumb(this, 'Socket.IO Chat', 'Distributed Web App')">
               </td>
-              <td class="text-cell" style="padding:16px 20px;width:65%;vertical-align:middle">
+              <td class="text-cell" style="padding:16px 20px;width:48%;vertical-align:middle">
                 <span class="papertitle">Distributed Real-Time Messaging Application</span>
                 &nbsp;|&nbsp; <a href="https://github.com/lakshya0310/realtime-chat-app">GitHub</a>
                 <br>
@@ -350,6 +412,9 @@
                   Designed and deployed a full-stack real-time messaging platform featuring JWT authentication, REST APIs, and MongoDB persistence. Implemented low-latency bidirectional communication via Socket.IO supporting live presence tracking, delivery acknowledgements, and read receipts.
                 </p>
               </td>
+              <td class="date-cell" style="padding:16px 12px 16px 0;width:17%;vertical-align:middle">
+                <span class="proj-date">AUG 2026</span> <!-- EDIT DATE: Project 9 -->
+              </td>
             </tr>
 
             <!-- ================= CATEGORY 3: VLSI & COMPUTER ARCHITECTURE ================= -->
@@ -357,9 +422,9 @@
             <!-- Project 10: 5-Stage Pipelined RISC-V Processor -->
             <tr class="project-row" data-category="vlsi">
               <td class="thumb-cell" style="padding:16px 20px;width:35%;vertical-align:middle">
-                <img class="thumb-box" src="images/riscv.png" alt="5-Stage Pipelined RISC-V Processor" onerror="setFallbackThumb(this, 'RISC-V Core', '5-Stage Pipelined RTL')">
+                <img class="thumb-box" src="images/riscv.jpeg" alt="5-Stage Pipelined RISC-V Processor" onerror="setFallbackThumb(this, 'RISC-V Core', '5-Stage Pipelined RTL')">
               </td>
-              <td class="text-cell" style="padding:16px 20px;width:65%;vertical-align:middle">
+              <td class="text-cell" style="padding:16px 20px;width:48%;vertical-align:middle">
                 <span class="papertitle">5-Stage Pipelined 32-Bit RISC-V Processor Design &amp; Verification</span>
                 &nbsp;|&nbsp; <a href="https://github.com/lakshya0310/RISC-V-Processor">GitHub</a>
                 <br>
@@ -368,14 +433,17 @@
                   Designed microarchitecture and synthesizable RTL for sequential and 5-stage pipelined 32-bit RISC-V processors (IF, ID, EX, MEM, WB) with integrated data forwarding, hazard detection, and branch control logic. Developed self-checking SystemVerilog testbenches, assertion checkers, and randomized instruction suites to verify corner-case data, control, and structural hazards.
                 </p>
               </td>
+              <td class="date-cell" style="padding:16px 12px 16px 0;width:17%;vertical-align:middle">
+                <span class="proj-date">MAR 2026</span> <!-- EDIT DATE: Project 10 -->
+              </td>
             </tr>
 
             <!-- Project 11: 4-Bit Carry Lookahead Adder (CLA) -->
             <tr class="project-row" data-category="vlsi">
               <td class="thumb-cell" style="padding:16px 20px;width:35%;vertical-align:middle">
-                <img class="thumb-box" src="images/cla_vlsi.png" alt="4-Bit Carry Lookahead Adder" onerror="setFallbackThumb(this, 'TSMC 180nm CLA', 'CMOS / MAGIC / FPGA')">
+                <img class="thumb-box" src="images/cla_vlsi.jpeg" alt="4-Bit Carry Lookahead Adder" onerror="setFallbackThumb(this, 'TSMC 180nm CLA', 'CMOS / MAGIC / FPGA')">
               </td>
-              <td class="text-cell" style="padding:16px 20px;width:65%;vertical-align:middle">
+              <td class="text-cell" style="padding:16px 20px;width:48%;vertical-align:middle">
                 <span class="papertitle">Full-Custom 4-Bit Carry Lookahead Adder (CLA) in TSMC 180nm</span>
                 &nbsp;|&nbsp; <a href="https://github.com/lakshya0310/4-Bit-CLA-Adder">GitHub</a>
                 <br>
@@ -384,22 +452,28 @@
                   Implemented a high-speed 4-bit CLA across Verilog RTL, transistor-level static CMOS and TSPC dynamic logic, and full-custom physical layout in MAGIC using TSMC 180nm technology. Performed pre- and post-layout SPICE simulations, DRC/LVS verification, parasitic extraction, and FPGA hardware validation to optimize critical-path delay and power.
                 </p>
               </td>
+              <td class="date-cell" style="padding:16px 12px 16px 0;width:17%;vertical-align:middle">
+                <span class="proj-date">OCT 2024</span> <!-- EDIT DATE: Project 11 -->
+              </td>
             </tr>
 
             <!-- Project 12: ASIC RTL-to-GDSII & ML Leakage Power Estimation -->
             <tr class="project-row" data-category="vlsi">
               <td class="thumb-cell" style="padding:16px 20px;width:35%;vertical-align:middle">
-                <img class="thumb-box" src="images/rtl_gdsii.png" alt="ASIC RTL-to-GDSII & ML Leakage" onerror="setFallbackThumb(this, 'RTL-to-GDSII', 'STA & ML Leakage')">
+                <img class="thumb-box" src="images/rtl_gdscii.jpeg" alt="ASIC RTL-to-GDSII & ML Leakage" onerror="setFallbackThumb(this, 'RTL-to-GDSII', 'STA & ML Leakage')">
               </td>
-              <td class="text-cell" style="padding:16px 20px;width:65%;vertical-align:middle">
+              <td class="text-cell" style="padding:16px 20px;width:48%;vertical-align:middle">
                 <span class="papertitle">ASIC RTL-to-GDSII Physical Design &amp; ML Leakage Power Estimation</span>
                  &nbsp;|&nbsp;
                 <br>
                 <span class="tech-tag">Verilog</span><span class="tech-tag">Logic Synthesis</span><span class="tech-tag">STA</span><span class="tech-tag">Place &amp; Route</span><span class="tech-tag">Python ML</span>
                 <p>
-                  Executed end-to-end RTL-to-GDSII physical design flow including synthesis, floorplanning, placement, Clock Tree Synthesis (CTS), routing, and DRC/LVS sign-off, paired with Python/Shell automation for multi-corner Static Timing Analysis (STA). (<a href="https://github.com/lakshya0310/RTL_To_GDS_Assignment">GitHub</a>)
-                  Built a Python ML regression pipeline modeling transistor subthreshold leakage across four CMOS operating zones (NMOS/PMOS ON/OFF) against golden SPICE simulations.(<a href="https://github.com/lakshya0310/Leakage_Estimation_DVD">GitHub</a>)
+                  <strong>RTL-to-GDSII Physical Design (<a href="https://github.com/lakshya0310/RTL_To_GDS_Assignment">GitHub</a>):</strong>Executed end-to-end RTL-to-GDSII physical design flow including synthesis, floorplanning, placement, Clock Tree Synthesis (CTS), routing, and DRC/LVS sign-off, paired with Python/Shell automation for multi-corner Static Timing Analysis (STA).
+                  <strong>ML Leakage Power Estimation (<a href="https://github.com/lakshya0310/Leakage_Estimation_DVD">GitHub</a>):</strong>Built a Python ML regression pipeline modeling transistor subthreshold leakage across four CMOS operating zones (NMOS/PMOS ON/OFF) against golden SPICE simulations.
                 </p>
+              </td>
+              <td class="date-cell" style="padding:16px 12px 16px 0;width:17%;vertical-align:middle">
+                <span class="proj-date">NOV 2026</span> <!-- EDIT DATE: Project 12 -->
               </td>
             </tr>
 
@@ -408,9 +482,9 @@
             <!-- Project 13: Signal Reconstruction & Audio Spectral Analysis -->
             <tr class="project-row" data-category="analog-dsp">
               <td class="thumb-cell" style="padding:16px 20px;width:35%;vertical-align:middle">
-                <img class="thumb-box" src="images/dsp_spectral.png" alt="Signal Reconstruction & Audio Spectral Analysis" onerror="setFallbackThumb(this, 'Audio & DSP', 'STFT & Sinc Recovery')">
+                <img class="thumb-box" src="images/dsp_spectral.jpeg" alt="Signal Reconstruction & Audio Spectral Analysis" onerror="setFallbackThumb(this, 'Audio & DSP', 'STFT & Sinc Recovery')">
               </td>
-              <td class="text-cell" style="padding:16px 20px;width:65%;vertical-align:middle">
+              <td class="text-cell" style="padding:16px 20px;width:48%;vertical-align:middle">
                 <span class="papertitle">Non-Uniform Signal Reconstruction &amp; Audio Spectral Analysis</span>
                 &nbsp;|&nbsp; <a href="https://github.com/lakshya0310/Signal_Processing_Project">GitHub</a>
                 <br>
@@ -419,14 +493,17 @@
                   Formulated signal reconstruction algorithms in MATLAB for non-uniform jittered sampling using cubic spline interpolation and Sinc recovery, minimizing Mean Squared Error across varying jitter factors. Built an audio DSP pipeline using STFT and digital filtering to extract spectral centroid, bandwidth, and 85% roll-off features for unsupervised drum transient classification.
                 </p>
               </td>
+              <td class="date-cell" style="padding:16px 12px 16px 0;width:17%;vertical-align:middle">
+                <span class="proj-date">NOV 2024</span> <!-- EDIT DATE: Project 13 -->
+              </td>
             </tr>
 
             <!-- Project 14: Quadrature Down-Converter & Multi-Stage Audio Amplifier -->
             <tr class="project-row" data-category="analog-dsp">
               <td class="thumb-cell" style="padding:16px 20px;width:35%;vertical-align:middle">
-                <img class="thumb-box" src="images/rf_analog.png" alt="RF Quadrature Down-Converter & Audio Amplifier" onerror="setFallbackThumb(this, 'RF & Analog IC', 'QDC & 1.5W Class-AB')">
+                <img class="thumb-box" src="images/rf_analog.jpeg" alt="RF Quadrature Down-Converter & Audio Amplifier" onerror="setFallbackThumb(this, 'RF & Analog IC', 'QDC & 1.5W Class-AB')">
               </td>
-              <td class="text-cell" style="padding:16px 20px;width:65%;vertical-align:middle">
+              <td class="text-cell" style="padding:16px 20px;width:48%;vertical-align:middle">
                 <span class="papertitle">100 kHz RF Quadrature Down-Converter &amp; 1.5W Multi-Stage Audio Amplifier</span>
                 <br>
                 <span class="tech-tag">RF / Mixed-Signal</span><span class="tech-tag">Analog Circuit Design</span><span class="tech-tag">OpAmp &amp; Class-AB</span><span class="tech-tag">LTSpice</span>
@@ -435,20 +512,26 @@
                   <strong>Multi-Stage Audio Amplifier (<a href="https://github.com/lakshya0310/Audio-Amplifier">GitHub</a>):</strong> Engineered and hardware-validated a &gt;1.5W analog amplifier driving a 10&Omega; load (&plusmn;5V supply), integrating a differential pre-amplifier, common-emitter gain stage, 20 Hz–20 kHz band-pass filter, and Class-AB power stage.
                 </p>
               </td>
+              <td class="date-cell" style="padding:16px 12px 16px 0;width:17%;vertical-align:middle">
+                <span class="proj-date">FEB 2026</span> <!-- EDIT DATE: Project 14 -->
+              </td>
             </tr>
 
             <!-- Project 15: Embedded Medical & Measurement Instrumentation -->
             <tr class="project-row" data-category="analog-dsp">
               <td class="thumb-cell" style="padding:16px 20px;width:35%;vertical-align:middle">
-                <img class="thumb-box" src="images/pulse_oximeter.png" alt="Pulse Oximeter & Digital Capacitance Meter" onerror="setFallbackThumb(this, 'Embedded Hardware', 'SpO2 & Capacitance')">
+                <img class="thumb-box" src="images/pulse_oximeter.jpeg" alt="Pulse Oximeter & Digital Capacitance Meter" onerror="setFallbackThumb(this, 'Embedded Hardware', 'SpO2 & Capacitance')">
               </td>
-              <td class="text-cell" style="padding:16px 20px;width:65%;vertical-align:middle">
+              <td class="text-cell" style="padding:16px 20px;width:48%;vertical-align:middle">
                 <span class="papertitle">Transimpedance Pulse Oximeter &amp; Real-Time Digital Capacitance Meter</span>
                 <br>
                 <span class="tech-tag">Embedded C/C++</span><span class="tech-tag">Arduino Firmware</span><span class="tech-tag">Transimpedance Amplifier</span><span class="tech-tag">Sensor Interfacing</span>
                 <p>
                   Designed a transimpedance-amplifier-based optical pulse oximeter using synchronized red/infrared LEDs, custom analog front-end filtering, and microcontroller firmware for real-time SpO<sub>2</sub> computation, alongside an embedded RC transient timing firmware system for real-time unknown capacitance measurement.
                 </p>
+              </td>
+              <td class="date-cell" style="padding:16px 12px 16px 0;width:17%;vertical-align:middle">
+                <span class="proj-date">MAR 2026</span> <!-- EDIT DATE: Project 15 -->
               </td>
             </tr>
 
