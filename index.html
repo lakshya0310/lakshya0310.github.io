@@ -246,7 +246,7 @@
                 <br>
                 <span class="tech-tag">C++</span><span class="tech-tag">CUDA</span><span class="tech-tag">Python</span><span class="tech-tag">GUDHI</span><span class="tech-tag">Coxeter Triangulation</span><span class="tech-tag">Differential Geometry</span><span class="tech-tag">Motion Planning</span>
                 <p>
-                  Developing a curvature-adaptive method for choosing the simplex size when triangulating implicit constraint manifolds F(q) = 0 (closed kinematic chains, end-effector and contact constraints) for manifold-tracing motion planners. Probes the tangent space at a seed point and converts the measured constraint violation into a local Coxeter scale through a quadratic error model, with the tolerance set by obstacle clearance and task precision via the robot Jacobian.
+                  Developing an adaptive scale-selection method for simplicial (Coxeter) triangulations of implicit constraint manifolds F(q) = 0 that arise in motion planning, such as closed kinematic chains and end-effector and contact constraints. Instead of one global resolution tuned for the most curved region, the method estimates local geometric complexity at each point and sizes the triangulation to match, keeping the approximation within an error tolerance derived from obstacle clearance and task precision. Validated on analytic surfaces and joint-space constraint manifolds of robot arms, cutting simplex counts while keeping the gripper within task tolerance.
                 </p>
               </td>
               <td class="date-cell" style="padding:20px 12px 20px 0;width:17%;vertical-align:middle">
@@ -267,7 +267,7 @@
                 <br>
                 <span class="tech-tag">Python</span><span class="tech-tag">Sionna RT</span><span class="tech-tag">Differentiable Ray Tracing</span><span class="tech-tag">Trajectory Optimization</span><span class="tech-tag">A* / RRT</span><span class="tech-tag">Wi-Fi / 5G</span>
                 <p>
-                  Planning indoor robot paths that reach the goal efficiently while keeping a reliable Wi-Fi / private-5G link. Building a smooth, differentiable signal-strength and data-rate field from Sionna RT ray-tracing simulations, then refining collision-free A*/RRT paths with gradient-based trajectory optimization that trades off path length and smoothness against link quality, validated back in Sionna against shortest-path planning.
+                  Developing a communication-aware path planner for indoor mobile robots in factories, warehouses and labs that rely on Wi-Fi or private 5G links. Builds a continuous, differentiable model of signal strength and achievable data rate over the indoor space from ray-tracing simulations (Sionna RT), then uses it to optimize collision-free paths that balance path length and smoothness against link quality, steering robots away from coverage holes behind shelves, pillars and machines. Evaluated against shortest-path planning on path length, minimum and average data rate, and time spent in poor coverage.
                 </p>
               </td>
               <td class="date-cell" style="padding:20px 12px 20px 0;width:17%;vertical-align:middle">
